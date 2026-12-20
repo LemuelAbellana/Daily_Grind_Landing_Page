@@ -1,0 +1,7 @@
+*.md
+images/
+brand/
+public/
+.scrollcraft/
+.claude/
+package-lock.json

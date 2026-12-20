@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { Inter, Montserrat } from "next/font/google";
+import Footer from "@/components/site/Footer";
+import Header from "@/components/site/Header";
+import Loader from "@/components/site/Loader";
+import MobileBar from "@/components/site/MobileBar";
+import Providers from "@/components/site/Providers";
+import { shop } from "@/config/shop";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: "900",
+  style: "italic",
+  variable: "--font-montserrat",
+});
+
+export const metadata: Metadata = {
+  title: "Daily Grind Barbershop: ₱100 Haircuts, Walk-ins, Tugbok Davao",
+  description:
+    "Walk-ins only, no appointments. ₱100 fades, regular cuts, kids cuts, beard trims and hair designs by Nico on Molave St, Tugbok, Davao City. Hair wax, paste, pomade and clay for sale.",
+};
+
+// TODO confirm with Nico: add url, image (absolute URL) and geo (5+ decimals) once the domain and exact location exist
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  name: shop.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${shop.address.street}, ${shop.address.locality}`,
+    addressLocality: shop.address.city,
+    addressRegion: shop.address.region,
+    addressCountry: shop.address.country,
+  },
+  telephone: shop.phoneIntl,
+  priceRange: "₱100",
+  hasMap: shop.mapUrl,
+  openingHoursSpecification: shop.hours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.schema,
+    opens: h.open,
+    closes: h.close,
+  })),
+  sameAs: [shop.facebook, shop.instagram, shop.tiktok].filter(Boolean),
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en-PH"
+      data-scroll-behavior="smooth" // Next turns smooth scroll off during route changes, so new pages open at the top
+      suppressHydrationWarning
+      className={`${inter.variable} ${montserrat.variable} antialiased`}
+    >
+      <body className="bg-background font-sans text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Providers>
+          <Loader />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:p-3"
+          >
+            Skip to content
+          </a>
+          <Header />
+          {children}
+          <Footer />
+          <MobileBar />
+        </Providers>
+      </body>
+    </html>
+  );
+}

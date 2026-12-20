@@ -1,0 +1,352 @@
+[
+  {
+    "slot": "fade",
+    "filename": "fade-1.webp",
+    "page_url": "https://www.pexels.com/photo/modern-fade-haircut-with-sharp-beard-style-39559324/",
+    "download_url": "https://images.pexels.com/photos/39559324/pexels-photo-39559324.jpeg",
+    "photographer": "Brian Silva",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": true,
+    "files": [
+      "images/services/fade-1-640.webp",
+      "images/services/fade-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "fade",
+    "filename": "fade-2.webp",
+    "page_url": "https://www.pexels.com/photo/back-view-of-man-with-black-hair-12074386/",
+    "download_url": "https://images.pexels.com/photos/12074386/pexels-photo-12074386.jpeg",
+    "photographer": "Ali Aliev",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": true,
+    "files": [
+      "images/services/fade-2-640.webp",
+      "images/services/fade-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "fade",
+    "filename": "fade-3.webp",
+    "page_url": "https://www.pexels.com/photo/barber-perfecting-a-fade-haircut-close-up-39559270/",
+    "download_url": "https://images.pexels.com/photos/39559270/pexels-photo-39559270.jpeg",
+    "photographer": "Brian Silva (from filename handle brian-silva-2158909901)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/fade-3-640.webp",
+      "images/services/fade-3-1280.webp"
+    ]
+  },
+  {
+    "slot": "regular",
+    "filename": "regular-1.webp",
+    "page_url": "https://www.pexels.com/photo/mans-close-crop-hairstyle-6487911/",
+    "download_url": "https://images.pexels.com/photos/6487911/pexels-photo-6487911.jpeg",
+    "photographer": "handle: mths",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/regular-1-640.webp",
+      "images/services/regular-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "regular",
+    "filename": "regular-2.webp",
+    "files": [
+      "images/services/regular-2-640.webp",
+      "images/services/regular-2-1280.webp"
+    ],
+    "page_url": "https://www.pexels.com/photo/profile-of-a-man-at-a-barber-7781848/",
+    "download_url": "https://images.pexels.com/photos/7781848/pexels-photo-7781848.jpeg",
+    "photographer": "Leonardo Hidalgo",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": true
+  },
+  {
+    "slot": "regular",
+    "filename": "regular-3.webp",
+    "page_url": "https://unsplash.com/photos/a-black-and-white-photo-of-a-young-man-YmaaUNbHHtw",
+    "download_url": "https://images.unsplash.com/photo-1578390432942-d323db577792",
+    "photographer": "Megan Bagshaw",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": false,
+    "files": [
+      "images/services/regular-3-640.webp",
+      "images/services/regular-3-1280.webp"
+    ]
+  },
+  {
+    "slot": "kids",
+    "filename": "kids-1.webp",
+    "page_url": "https://www.pexels.com/photo/black-and-white-photo-of-a-boy-getting-a-haircut-9491365/",
+    "download_url": "https://images.pexels.com/photos/9491365/pexels-photo-9491365.jpeg",
+    "photographer": "Kevin Bidwell",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": true,
+    "files": [
+      "images/services/kids-1-640.webp",
+      "images/services/kids-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "kids",
+    "filename": "kids-2.webp",
+    "page_url": "https://www.pexels.com/photo/boy-getting-a-haircut-7697358/",
+    "download_url": "https://images.pexels.com/photos/7697358/pexels-photo-7697358.jpeg",
+    "photographer": "RDNE Stock project (handle: rdne)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/kids-2-640.webp",
+      "images/services/kids-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "kids",
+    "filename": "kids-3.webp",
+    "page_url": "https://www.pexels.com/photo/a-cute-boy-looking-at-himself-at-the-mirror-7697718/",
+    "download_url": "https://images.pexels.com/photos/7697718/pexels-photo-7697718.jpeg",
+    "photographer": "RDNE Stock project (handle: rdne)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/kids-3-640.webp",
+      "images/services/kids-3-1280.webp"
+    ]
+  },
+  {
+    "slot": "beard",
+    "filename": "beard-1.webp",
+    "page_url": "https://www.pexels.com/photo/close-up-of-professional-beard-trimming-41122205/",
+    "download_url": "https://images.pexels.com/photos/41122205/pexels-photo-41122205.jpeg",
+    "photographer": "handle: danilocriativo",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/beard-1-640.webp",
+      "images/services/beard-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "beard",
+    "filename": "beard-2.webp",
+    "page_url": "https://www.pexels.com/photo/grayscale-photo-of-woman-shaving-a-full-bearded-man-9341770/",
+    "download_url": "https://images.pexels.com/photos/9341770/pexels-photo-9341770.jpeg",
+    "photographer": "handle: mk7-bober-41368449",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/beard-2-640.webp",
+      "images/services/beard-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "beard",
+    "filename": "beard-3.webp",
+    "page_url": "https://unsplash.com/photos/barber-trimming-beard-in-salon-4k60yfGy7fU",
+    "download_url": "https://images.unsplash.com/photo-1599011176306-4a96f1516d4d",
+    "photographer": "Mr Shave",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": false,
+    "files": [
+      "images/services/beard-3-640.webp",
+      "images/services/beard-3-1280.webp"
+    ]
+  },
+  {
+    "slot": "design",
+    "filename": "design-1.webp",
+    "page_url": "https://unsplash.com/photos/man-with-a-heart-carved-into-his-haircut-SHA-8AjZOeY",
+    "download_url": "https://images.unsplash.com/photo-1759675905700-a1b5efedc05c",
+    "photographer": "Mohamed B.",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": true,
+    "files": [
+      "images/services/design-1-640.webp",
+      "images/services/design-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "design",
+    "filename": "design-2.webp",
+    "page_url": "https://unsplash.com/photos/barber-styling-hair-with-shaved-design-1g2es9zQZqQ",
+    "download_url": "https://images.unsplash.com/photo-1787616291784-0de8970e3ad4",
+    "photographer": "John Rodriguez",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": true,
+    "files": [
+      "images/services/design-2-640.webp",
+      "images/services/design-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "combo",
+    "filename": "combo-1.webp",
+    "page_url": "https://www.pexels.com/photo/man-at-barber-shop-12706272/",
+    "download_url": "https://images.pexels.com/photos/12706272/pexels-photo-12706272.jpeg",
+    "photographer": "handle: iamluisao",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/combo-1-640.webp",
+      "images/services/combo-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "combo",
+    "filename": "combo-2.webp",
+    "page_url": "https://www.pexels.com/photo/close-up-portrait-of-man-with-stylish-haircut-39559325/",
+    "download_url": "https://images.pexels.com/photos/39559325/pexels-photo-39559325.jpeg",
+    "photographer": "Brian Silva (from filename handle)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/services/combo-2-640.webp",
+      "images/services/combo-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "product-paste",
+    "filename": "product-paste-1.webp",
+    "page_url": "https://unsplash.com/photos/a-person-holding-a-jar-of-hair-paste-on-top-of-a-table-0PvH4HfAtUM",
+    "download_url": "https://images.unsplash.com/photo-1673350963902-2a8366b3d4ca",
+    "photographer": "Pranay J",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": true,
+    "files": [
+      "images/products/product-paste-1-640.webp",
+      "images/products/product-paste-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "product-wax",
+    "filename": "product-wax-1.webp",
+    "page_url": "https://unsplash.com/photos/a-jar-of-cream-sitting-on-top-of-a-table-lX46O0WOfJ4",
+    "download_url": "https://images.unsplash.com/photo-1739979701278-a1a39e16da5a",
+    "photographer": "Aleksandrs Karevs",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": true,
+    "files": [
+      "images/products/product-wax-1-640.webp",
+      "images/products/product-wax-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "product-pomade",
+    "filename": "product-pomade-1.webp",
+    "page_url": "https://www.pexels.com/photo/close-up-of-a-pomade-in-a-barbershop-9511913/",
+    "download_url": "https://images.pexels.com/photos/9511913/pexels-photo-9511913.jpeg",
+    "photographer": "Kevin Bidwell (handle: kevinbidwell)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/products/product-pomade-1-640.webp",
+      "images/products/product-pomade-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "product-pomade",
+    "filename": "product-pomade-2.webp",
+    "page_url": "https://www.pexels.com/photo/haircare-creams-in-glass-jars-on-shelves-in-barbershop-19664873/",
+    "download_url": "https://images.pexels.com/photos/19664873/pexels-photo-19664873.jpeg",
+    "photographer": "handle: kawerodriguess",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/products/product-pomade-2-640.webp",
+      "images/products/product-pomade-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "product-clay",
+    "filename": "product-clay-1.webp",
+    "page_url": "https://unsplash.com/photos/hands-opening-a-small-container-of-hair-product-hivCY_lySUI",
+    "download_url": "https://images.unsplash.com/photo-1775126251043-e0ce939c1cbe",
+    "photographer": "Apothecary 87",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": false,
+    "files": [
+      "images/products/product-clay-1-640.webp",
+      "images/products/product-clay-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "hero",
+    "filename": "hero-1.webp",
+    "page_url": "https://unsplash.com/photos/vintage-barber-chair-bathed-in-sunlight-near-doorway-4y50IXfnaIo",
+    "download_url": "https://images.unsplash.com/photo-1775494165568-42c0fbb4c782",
+    "photographer": "Ten",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": false,
+    "files": [
+      "images/hero/hero-1-640.webp",
+      "images/hero/hero-1-1280.webp"
+    ]
+  },
+  {
+    "slot": "hero",
+    "filename": "hero-2.webp",
+    "page_url": "https://unsplash.com/photos/an-empty-barbershop-interior-with-several-chairs-and-mirrors-AXurvQTtO3Y",
+    "download_url": "https://images.unsplash.com/photo-1781455793310-8427c96454c7",
+    "photographer": "Barney Goodman",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": false,
+    "files": [
+      "images/hero/hero-2-640.webp",
+      "images/hero/hero-2-1280.webp"
+    ]
+  },
+  {
+    "slot": "hero",
+    "filename": "hero-3.webp",
+    "page_url": "https://www.pexels.com/photo/professional-haircut-in-modern-barber-shop-39559261/",
+    "download_url": "https://images.pexels.com/photos/39559261/pexels-photo-39559261.jpeg",
+    "photographer": "Brian Silva (from filename handle)",
+    "license": "Pexels License",
+    "source": "pexels",
+    "verified_page": false,
+    "files": [
+      "images/hero/hero-3-640.webp",
+      "images/hero/hero-3-1280.webp"
+    ]
+  },
+  {
+    "slot": "hero",
+    "filename": "hero-4.webp",
+    "files": [
+      "images/hero/hero-4-640.webp",
+      "images/hero/hero-4-1280.webp"
+    ],
+    "page_url": "https://unsplash.com/photos/black-and-white-barbershop-interior-with-chairs-and-customers-FH3F_qwor9U",
+    "download_url": "https://images.unsplash.com/photo-1781455589910-d5bd2132d3dc",
+    "photographer": "Barney Goodman",
+    "license": "Unsplash License",
+    "source": "unsplash",
+    "verified_page": true
+  }
+]
