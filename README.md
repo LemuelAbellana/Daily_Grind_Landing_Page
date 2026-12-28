@@ -16,7 +16,7 @@ The site is a one-page scroll (plus `/products` and `/styles`) that answers what
 | Services | Every service at ₱100. Tap one to open a pop-up with a photo and details |
 | The shelf | Wax, paste, pomade, clay. Pop-up details, reserve on Messenger |
 | Style examples | Photos of each style, with the name on hover. "View all styles" goes to `/styles` |
-| Visit | Address, map link, opening hours, call link |
+| Visit | Photos of the shop, address, map link, opening hours, call link |
 
 It works in dark and light mode, on phones and laptops. People whose device asks for reduced motion get the site with no animation and no loading screen.
 
@@ -53,9 +53,9 @@ Lines marked `// TODO confirm with Nico` are **placeholders**: the phone number,
 ### Photos
 
 - Originals go in `images/` (not served). Web-ready copies go in `public/images/` as `.webp`.
-- Style example photos are listed in `data/gallery.ts`.
+- Style example photos, the hero background and the two shop photos in Visit are listed in `data/gallery.ts`.
 - Nico's photos are `public/images/nico/nico-black-1280.webp` and `nico-white-1280.webp`. To replace them, keep the same names and size (1280 px wide).
-- The stock photos are placeholders until Nico has his own. Do not use photos where a child can be identified.
+- The hero, the Visit photos and the two mullets are real Daily Grind photos (`public/images/shop/`, `public/images/services/mullet-*`). The remaining stock photos are placeholders until Nico has his own. Do not use photos where a child can be identified.
 
 ## Brand rules
 

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { fullAddress, shop } from "@/config/shop";
+import { shopPhotos } from "@/data/gallery";
 import { formatTime } from "@/lib/hours";
 
 export function HoursTable() {
@@ -30,6 +32,26 @@ export default function Visit() {
       className="border-t border-border bg-card"
     >
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:py-28 md:grid-cols-2">
+        <ul
+          data-reveal-stagger
+          className="grid gap-4 md:col-span-2 md:grid-cols-2"
+        >
+          {shopPhotos.map((p) => (
+            <li
+              key={p.src}
+              className="relative aspect-2/1 overflow-hidden rounded-md border border-border"
+            >
+              <Image
+                src={p.src}
+                alt={p.alt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                quality={80}
+                className="object-cover"
+              />
+            </li>
+          ))}
+        </ul>
         <div>
           <h2 id="visit-title" data-reveal className="text-5xl sm:text-6xl">
             Visit
