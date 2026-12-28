@@ -23,7 +23,7 @@ function Quote({ r }: { r: Review }) {
   return (
     <figure className="grid gap-5 lg:grid-cols-[auto_1fr] lg:gap-14">
       <div
-        data-reveal
+        data-wipe
         aria-hidden="true"
         className="flex gap-2 pl-1.5 lg:gap-5 lg:pl-5"
       >
@@ -39,13 +39,13 @@ function Quote({ r }: { r: Review }) {
           <p>{r.quote}</p>
         </blockquote>
         <p
-          data-reveal
+          data-wipe
           className="mt-4 max-w-xl text-base text-muted-foreground md:mt-6 md:text-xl"
         >
           {r.english}
         </p>
         <figcaption
-          data-reveal
+          data-wipe
           className="mt-4 font-display text-2xl md:mt-6 md:text-3xl"
         >
           {r.name}
@@ -65,7 +65,7 @@ function Invite({ invite }: { invite: (typeof invites)[number] }) {
       >
         {invite.title}
       </h3>
-      <p data-reveal className="mt-4 max-w-md text-base md:mt-6 md:text-xl">
+      <p data-wipe className="mt-4 max-w-md text-base md:mt-6 md:text-xl">
         {invite.text}
       </p>
       <a

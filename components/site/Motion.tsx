@@ -73,7 +73,8 @@ export default function Motion() {
             ),
           );
 
-          // Smaller text. Not for links or buttons: tabbing to one near the screen edge would focus something invisible.
+          // Smaller text. Not in the carousel: its edges would cut the slide off, so data-wipe there.
+          // Not for links or buttons: tabbing to one near the screen edge would focus something invisible.
           all("[data-reveal]").forEach((el) =>
             settle(
               gsap.from(el, {
