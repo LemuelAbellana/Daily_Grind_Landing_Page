@@ -1,7 +1,41 @@
 import Link from "next/link";
 import { shop } from "@/config/shop";
-import { gallery } from "@/data/gallery";
+import { gallery, ownCuts } from "@/data/gallery";
 import StyleTile from "./StyleTile";
+
+/** Nico's real cuts, edge to edge, split by the logo's slash. */
+export function OwnCuts({ first = false }: { first?: boolean }) {
+  return (
+    <>
+      <ul
+        data-cut
+        className="cut-pair aspect-square max-h-[44rem] w-full md:aspect-2/1"
+      >
+        {ownCuts.map((p) => (
+          <StyleTile key={p.src} p={p} own first={first} />
+        ))}
+      </ul>
+      <ul className="wrap mt-5 grid grid-cols-2 gap-6">
+        {ownCuts.map((p) => (
+          <li key={p.src}>
+            <h3
+              data-wipe
+              className="text-2xl leading-none md:text-5xl lg:text-6xl"
+            >
+              {p.name}
+            </h3>
+            <p
+              data-reveal
+              className="mt-3 font-display text-base leading-snug normal-case md:mt-4 md:text-2xl md:leading-snug"
+            >
+              {p.detail}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 export default function Gallery() {
   return (
@@ -9,37 +43,58 @@ export default function Gallery() {
       id="gallery"
       data-sc-act="gallery"
       aria-labelledby="gallery-title"
-      className="border-t border-border"
+      className="py-14 md:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div data-reveal className="max-w-2xl">
-            <h2 id="gallery-title" className="text-5xl sm:text-6xl">
-              Style examples
-            </h2>
-          </div>
-          <div data-reveal className="flex flex-wrap gap-3">
-            <Link href="/styles" className="btn btn-primary">
-              View all styles
-            </Link>
-            <a
-              href={shop.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-            >
-              See more on Facebook
-            </a>
-          </div>
-        </div>
-        <ul
-          data-reveal-stagger
-          className="mt-10 grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-3"
+      <div className="wrap mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-10">
+        <h2
+          id="gallery-title"
+          data-wipe
+          className="text-5xl md:text-7xl lg:text-8xl"
         >
+          Cut by {shop.barber.name}
+        </h2>
+        <a
+          href={shop.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-outline max-md:hidden"
+        >
+          See more on Facebook
+        </a>
+      </div>
+      <OwnCuts />
+      {/* Phones: the photos come first, so the same link sits under them instead. */}
+      <div className="wrap mt-6 md:hidden">
+        <a
+          href={shop.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-outline max-sm:w-full"
+        >
+          See more on Facebook
+        </a>
+      </div>
+      <div className="wrap mt-14 grid gap-x-12 gap-y-6 md:mt-20 lg:grid-cols-[1fr_2.6fr] lg:grid-rows-[auto_1fr]">
+        <div>
+          <h3 data-wipe className="text-3xl md:text-4xl">
+            Need an idea?
+          </h3>
+          <p data-reveal className="mt-4 max-w-md text-lg">
+            Show {shop.barber.name} a photo of the cut you want. These are
+            sample photos, not cuts from the shop.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:col-start-2 lg:row-span-2">
           {gallery.map((p) => (
             <StyleTile key={p.src} p={p} />
           ))}
         </ul>
+        <Link
+          href="/styles"
+          className="btn btn-outline justify-self-start max-sm:w-full lg:col-start-1 lg:row-start-2 lg:self-start"
+        >
+          View all styles
+        </Link>
       </div>
     </section>
   );

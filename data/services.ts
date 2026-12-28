@@ -1,3 +1,4 @@
+import { shop } from "@/config/shop";
 import { stockPhoto, type Photo } from "@/lib/credits";
 
 export type Service = {
@@ -9,52 +10,52 @@ export type Service = {
   photo?: Photo; // stock "style example" until Nico's own photos arrive
 };
 
-// TODO confirm with Nico: price (₱100 each, from the old shop data) and typical times
+// TODO confirm with Nico: typical times
 export const services: Service[] = [
   {
     id: "regular",
     name: "Regular Haircut",
-    pricePhp: 100,
+    pricePhp: shop.pricePhp,
     minutes: 30,
     note: "Most popular. Scissors or clippers, clean neckline.",
     photo: stockPhoto(
       "services",
-      "regular-2",
-      "Profile of a side-part cut with short faded sides",
+      "regular-1",
+      "Close-up of a curly top with short tapered sides",
     ),
   },
   {
     id: "fade",
-    name: "Fade (low / mid / high)",
-    pricePhp: 100,
+    name: "Fade",
+    pricePhp: shop.pricePhp,
     minutes: 40,
     note: "Pick your height: low, mid or high.",
     photo: stockPhoto("services", "fade-2", "Back view of a sharp skin fade"),
   },
   {
     id: "kids",
-    name: "Kids Cut (12 and under)",
-    pricePhp: 100,
+    name: "Kids Cut",
+    pricePhp: shop.pricePhp,
     minutes: 25,
-    note: "Same care, sized for kids.",
+    note: "12 and under. Same care, sized for kids.",
     // No photo on purpose: no identifiable stock children. TODO: Nico's own photo with parental consent
   },
   {
     id: "beard",
     name: "Beard Trim & Line-up",
-    pricePhp: 100,
+    pricePhp: shop.pricePhp,
     minutes: 20,
     note: "Shape, trim and a crisp line-up.",
     photo: stockPhoto(
       "services",
-      "beard-2",
-      "Black and white photo of a full beard being trimmed",
+      "beard-3",
+      "Barber trimming a beard with scissors",
     ),
   },
   {
     id: "design",
-    name: "Hair Design / Line Art",
-    pricePhp: 100,
+    name: "Hair Design",
+    pricePhp: shop.pricePhp,
     minutes: 20,
     note: "Shaved lines and simple designs, by Nico.",
     photo: stockPhoto(
@@ -66,7 +67,7 @@ export const services: Service[] = [
   {
     id: "combo",
     name: "Haircut + Beard",
-    pricePhp: 100,
+    pricePhp: shop.pricePhp,
     minutes: 50,
     note: "Both in one sitting.",
     photo: stockPhoto(

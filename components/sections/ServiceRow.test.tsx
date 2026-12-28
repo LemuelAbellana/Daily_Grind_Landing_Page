@@ -27,7 +27,7 @@ describe("ServiceRow", () => {
     render(<ServiceRow service={service} />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /View/ }));
+    fireEvent.click(screen.getByRole("button", { name: /min$/ }));
     const dialog = screen.getByRole("dialog", { name: service.name });
     expect(dialog).toBeVisible();
     expect(screen.getByRole("img", { name: service.photo!.alt })).toBeVisible();
@@ -37,7 +37,7 @@ describe("ServiceRow", () => {
   it("shows no photo for Kids Cut", () => {
     const kids = services.find((s) => !s.photo)!;
     render(<ServiceRow service={kids} />);
-    fireEvent.click(screen.getByRole("button", { name: /View/ }));
+    fireEvent.click(screen.getByRole("button", { name: /min$/ }));
     expect(screen.getByRole("dialog", { name: kids.name })).toBeVisible();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });

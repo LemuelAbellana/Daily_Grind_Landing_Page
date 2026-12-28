@@ -17,9 +17,11 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Daily Grind Barbershop: ₱100 Haircuts, Walk-ins, Tugbok Davao",
-  description:
-    "Walk-ins only, no appointments. ₱100 fades, regular cuts, kids cuts, beard trims and hair designs by Nico on Molave St, Tugbok, Davao City. Hair wax, paste, pomade and clay for sale.",
+  title: {
+    default: `Daily Grind Barbershop: ₱${shop.pricePhp} Haircuts, Walk-ins, Tugbok Davao`,
+    template: "%s | Daily Grind Barbershop",
+  },
+  description: `Walk-ins only, no appointments. ₱${shop.pricePhp} fades, regular cuts, kids cuts, beard trims and hair designs by ${shop.barber.name} ${shop.barber.surname} on Molave St, Tugbok, Davao City. Hair wax, paste, pomade and clay for sale.`,
 };
 
 // TODO confirm with Nico: add url, image (absolute URL) and geo (5+ decimals) once the domain and exact location exist
@@ -34,8 +36,8 @@ const jsonLd = {
     addressRegion: shop.address.region,
     addressCountry: shop.address.country,
   },
-  telephone: shop.phoneIntl,
-  priceRange: "₱100",
+  telephone: shop.phoneIntl || undefined,
+  priceRange: `₱${shop.pricePhp}`,
   hasMap: shop.mapUrl,
   openingHoursSpecification: shop.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",

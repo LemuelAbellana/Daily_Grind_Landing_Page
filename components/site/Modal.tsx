@@ -33,18 +33,31 @@ export default function Modal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose(); // backdrop click
       }}
-      className="modal m-auto max-h-[90svh] w-[calc(100%-2rem)] max-w-2xl overflow-auto rounded-md border border-border bg-background p-0 text-foreground"
+      className="modal m-auto max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-md border border-border bg-background p-0 text-foreground"
     >
-      <div className="relative p-5 sm:p-8">
+      <div className="relative p-5 text-center sm:p-8">
         <button
           type="button"
           aria-label="Close"
           onClick={onClose}
-          className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-full border border-border text-2xl leading-none hover:bg-card"
+          className="sticky top-3 z-10 float-right -mt-2 -mr-2 inline-flex size-11 items-center justify-center rounded-full border border-border bg-background hover:bg-card"
         >
-          <span aria-hidden="true">×</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
         </button>
-        <h2 id={titleId} className="pr-12 text-3xl sm:text-4xl">
+        {/* Same padding on both sides, wider than the close button: the title stays truly centred and never runs under it. */}
+        <h2
+          id={titleId}
+          className="px-10 text-2xl min-[360px]:text-3xl sm:text-4xl"
+        >
           {title}
         </h2>
         {children}

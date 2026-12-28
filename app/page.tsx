@@ -1,8 +1,8 @@
 import Gallery from "@/components/sections/Gallery";
-import HaircutStory from "@/components/sections/HaircutStory";
 import Hero from "@/components/sections/Hero";
 import Nico from "@/components/sections/Nico";
 import Products from "@/components/sections/Products";
+import Reviews from "@/components/sections/Reviews";
 import Services from "@/components/sections/Services";
 import Visit from "@/components/sections/Visit";
 import WalkIn from "@/components/sections/WalkIn";
@@ -13,11 +13,11 @@ export default function Home() {
     <main id="main">
       <Hero />
       <WalkIn />
-      <Nico />
-      <HaircutStory />
-      <Services />
-      <Products />
       <Gallery />
+      <Reviews />
+      <Services />
+      <Nico />
+      <Products />
       <Visit />
       <Motion />
     </main>
