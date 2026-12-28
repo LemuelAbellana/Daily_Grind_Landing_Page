@@ -9,10 +9,14 @@ export type Hours = {
 export const shop = {
   name: "Daily Grind",
   tagline: "Fresh cuts, every day.",
-  barber: { name: "Nico", role: "Barber and owner" },
-  walkInNote: "Walk-ins only. No appointments. First come, first served.",
-  bisaya: "Walk in lang, walay appointment.", // TODO confirm with Nico (a local should check the Bisaya)
-  cutTime: "about 30 min", // TODO confirm with Nico
+  barber: { name: "Nico", surname: "Balante", role: "Barber and owner" },
+  pricePhp: 120, // one price for every service; the whole site reads it from here
+  // Bisaya lines in the shop's own voice. TODO confirm with Nico (a local should check the Bisaya)
+  bisaya: {
+    promise: "Gwapo ka pag-uli.", // "You go home looking good." (not "mogawas": it doubles as slang)
+    regulars: "Ingon sa among suki", // "What our regulars say"
+    goodbye: "Kita ta sa shop!", // "See you at the shop!"
+  },
   quietTimes: "Weekday mornings", // TODO confirm with Nico
   address: {
     street: "Molave St",
@@ -24,11 +28,11 @@ export const shop = {
   landmark: "", // TODO confirm with Nico ("near ___, Tugbok")
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Molave+St+Tugbok+Davao+City",
-  phone: "0917 000 0000", // TODO confirm with Nico (placeholder)
-  phoneIntl: "+639170000000", // TODO confirm with Nico (same number, +63 form)
+  phone: "", // TODO confirm with Nico. Empty hides the call link, e.g. "0917 123 4567"
+  phoneIntl: "", // TODO confirm with Nico (same number, +63 form)
   messenger: "https://m.me/dugcot.pogs", // the owner's own account
   facebook: "https://www.facebook.com/dugcot.pogs",
-  instagram: "https://instagram.com/dailygrind", // TODO confirm with Nico (placeholder)
+  instagram: "", // TODO confirm with Nico. Empty hides the link
   tiktok: "", // TODO confirm with Nico (no handle yet)
   payments: ["Cash", "GCash"], // TODO confirm with Nico (GCash)
   timezone: "Asia/Manila",

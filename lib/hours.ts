@@ -30,6 +30,34 @@ export function todayHours(
   return hoursFor(hours, zonedNow(date, timeZone).day);
 }
 
+const toMinutes = (hhmm: string) => {
+  const [h = 0, m = 0] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+
+/** Is the shop open at `date`, and when does that change? */
+export function openStatus(
+  hours: readonly Hours[],
+  date: Date,
+  timeZone = "Asia/Manila",
+): { open: boolean; text: string } {
+  const { day, minutes } = zonedNow(date, timeZone);
+  const today = hoursFor(hours, day);
+  if (today && minutes < toMinutes(today.open))
+    return { open: false, text: `Opens ${formatTime(today.open)} today` };
+  if (today && minutes < toMinutes(today.close))
+    return { open: true, text: `Open now, until ${formatTime(today.close)}` };
+  for (let i = 1; i <= 7; i++) {
+    const next = hoursFor(hours, (day + i) % 7);
+    if (next)
+      return {
+        open: false,
+        text: `Closed, opens ${formatTime(next.open)} ${i === 1 ? "tomorrow" : `on ${DAYS[(day + i) % 7]}`}`,
+      };
+  }
+  return { open: false, text: "Closed" };
+}
+
 /** "09:00" -> "9 AM", "20:30" -> "8:30 PM" */
 export function formatTime(hhmm: string) {
   const [h = 0, m = 0] = hhmm.split(":").map(Number);

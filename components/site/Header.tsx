@@ -3,30 +3,32 @@ import { shop } from "@/config/shop";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
+// All but Products fit on a phone, so there is no menu button to open.
 const links = [
-  { href: "/#services", label: "Services" },
-  { href: "/#products", label: "Products" },
+  { href: "/#gallery", label: "Cuts" },
+  { href: "/#services", label: "Prices" },
+  { href: "/#products", label: "Products", wide: true },
   { href: "/#visit", label: "Visit" },
 ];
 
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+      <div className="wrap flex h-16 items-center gap-2 sm:gap-3">
         <Link
           href="/#top"
           className="inline-flex min-h-11 items-center"
           aria-label="Daily Grind, back to top"
         >
-          <Logo className="h-9" />
+          <Logo className="h-8 md:h-9" />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-6">
+        <nav aria-label="Main" className="ml-auto">
+          <ul className="flex items-center sm:gap-4 md:gap-8">
             {links.map((l) => (
-              <li key={l.href}>
+              <li key={l.href} className={l.wide ? "max-sm:hidden" : ""}>
                 <Link
                   href={l.href}
-                  className="inline-flex min-h-11 items-center font-display text-sm uppercase italic underline-offset-8 hover:underline"
+                  className="inline-flex min-h-11 items-center font-display text-sm uppercase italic underline-offset-8 hover:underline max-sm:min-w-11 max-sm:justify-center max-sm:px-1.5"
                 >
                   {l.label}
                 </Link>
@@ -34,15 +36,15 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2 md:ml-4">
+        <div className="flex items-center gap-2 md:ml-4">
           <ThemeToggle />
           <a
-            href={shop.messenger}
+            href={shop.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary hidden text-sm sm:inline-flex"
+            className="btn btn-primary text-sm max-sm:hidden"
           >
-            Message
+            Directions
           </a>
         </div>
       </div>

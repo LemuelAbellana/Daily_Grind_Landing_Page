@@ -1,6 +1,6 @@
 # Daily Grind
 
-Showcase website for **Daily Grind**, a walk-in barbershop on Molave St, Tugbok, Davao City. One barber (Nico), ₱100 for every cut, and styling products for sale.
+Showcase website for **Daily Grind**, a walk-in barbershop on Molave St, Tugbok, Davao City. One barber (Nico), ₱120 for every cut, and styling products for sale.
 
 The site is a one-page scroll (plus `/products` and `/styles`) that answers what a walk-in customer wants to know: what it costs, when it's open, where it is, and what the cuts look like. There is no booking, login, cart or backend. Customers walk in, or message the shop on Messenger.
 
@@ -8,15 +8,15 @@ The site is a one-page scroll (plus `/products` and `/styles`) that answers what
 
 | Section | What it shows |
 | --- | --- |
-| Loading screen | The Daily Grind logo writes itself, then fades away (about 1.8 s) |
-| Hero | Headline, ₱100 price, "Get directions" and "Message on Messenger" |
-| How it works | Walk-in only, today's hours, cut time, quiet times, payment |
-| Meet your barber | Nico's photo (black shirt in dark mode, white shirt in light mode) |
-| Built layer by layer | The steps of a fade, with a photo |
-| Services | Every service at ₱100. Tap one to open a pop-up with a photo and details |
-| The shelf | Wax, paste, pomade, clay. Pop-up details, reserve on Messenger |
-| Style examples | Photos of each style, with the name on hover. "View all styles" goes to `/styles` |
-| Visit | Photos of the shop, address, map link, opening hours, call link |
+| Loading screen | The Daily Grind logo writes itself, then fades away (about 1.2 s) |
+| Hero | Logo, headline, ₱120 price, open or closed right now, "Get directions" and "Message on Messenger" |
+| Gwapo ka pag-uli | How a good cut feels, then today's hours, cut time, quiet times, payment, first come first served |
+| Cut by Nico | His real cuts, large, then a few sample photos labelled as samples. "View all styles" goes to `/styles` |
+| Ingon sa among suki | Real customer feedback, in their own words, with previous and next buttons at the sides. Until there are three real ones, invitations to send feedback fill the empty slides |
+| Every service ₱120 | The services with typical times. Tap one for a pop-up with details and a sample photo |
+| Nico Balante | His cut-out photo on a slanted panel beside his name (black shirt in dark mode, white shirt in light mode) |
+| The shelf | Wax, paste, pomade, clay with sample photos, hold and shine. Reserve on Messenger. `/products` adds how to use each |
+| Visit | Photos of the shop, address, map link, opening hours |
 
 It works in dark and light mode, on phones and laptops. People whose device asks for reduced motion get the site with no animation and no loading screen.
 
@@ -40,26 +40,29 @@ Other commands: `npm run format` (fix formatting), `npm test` (tests only), `npm
 
 ## Changing the content
 
-All shop details live in three files. The pages read from them, so you rarely need to touch a component.
+All shop details live in four files. The pages read from them, so you rarely need to touch a component.
 
 | File | What to edit |
 | --- | --- |
-| `config/shop.ts` | Name, address, map link, phone, Messenger, Facebook, Instagram, TikTok, payment, opening hours |
+| `config/shop.ts` | The one price for every service, name, address, map link, phone, Messenger, Facebook, Instagram, TikTok, payment, opening hours |
 | `data/services.ts` | Services, prices, times, notes, photos |
+| `data/reviews.ts` | Customer feedback: exact words, English translation, name. Real customers only |
 | `data/products.ts` | Products, hold and shine, availability, photos |
 
-Lines marked `// TODO confirm with Nico` are **placeholders**: the phone number, social links, hours, cut time and the Bisaya line. Check each one with Nico before the site goes live. Never put in prices, reviews or numbers that Nico has not confirmed.
+Lines marked `// TODO confirm with Nico` are **placeholders**: the hours, cut time, quiet times, GCash and the Bisaya lines. The phone number, Instagram and TikTok are empty on purpose: an empty value hides its link, and it appears once you fill it in. Check each one with Nico before the site goes live. Never put in prices, reviews or numbers that Nico has not confirmed.
 
 ### Photos
 
+- The picture shown when someone shares the link is `app/opengraph-image.jpg` (1200 x 630).
 - Originals go in `images/` (not served). Web-ready copies go in `public/images/` as `.webp`.
 - Style example photos, the hero background and the two shop photos in Visit are listed in `data/gallery.ts`.
 - Nico's photos are `public/images/nico/nico-black-1280.webp` and `nico-white-1280.webp`. To replace them, keep the same names and size (1280 px wide).
-- The hero, the Visit photos and the two mullets are real Daily Grind photos (`public/images/shop/`, `public/images/services/mullet-*`). The remaining stock photos are placeholders until Nico has his own. Do not use photos where a child can be identified.
+- The hero, the Visit photos and the two mullets are real Daily Grind photos (`public/images/shop/`, `public/images/services/mullet-*`). To add a real cut, put it in `ownCuts` in `data/gallery.ts` (the split layout holds two). The remaining stock photos are placeholders until Nico has his own, and must stay labelled as samples. Do not use photos where a child can be identified.
 
 ## Brand rules
 
 - Black-and-white design: colours come only from the tokens in `app/globals.css` (`bg-background`, `text-foreground`, `border-border` and so on). Photos are shown in full colour.
+- The slash: photo edges, dividers and buttons lean 12 degrees, like the logo. Use `cut-frame` or `cut-pair` from `app/globals.css` for photos and `.btn` for buttons.
 - Use the real logo (`public/brand/*.svg`, or `components/site/Logo.tsx` and `LogoDraw.tsx`). Never imitate it with a font.
 - Plain words, no em dashes in the copy.
 

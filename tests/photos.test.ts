@@ -1,13 +1,20 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allStyles, gallery, heroPhoto, shopPhotos } from "@/data/gallery";
+import {
+  allStyles,
+  gallery,
+  heroPhoto,
+  ownCuts,
+  shopPhotos,
+} from "@/data/gallery";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 
 const paths = [
   ...services.flatMap((s) => (s.photo ? [s.photo.src] : [])),
   ...products.map((p) => p.image.src),
+  ...ownCuts.map((p) => p.src),
   ...gallery.map((p) => p.src),
   ...allStyles.map((p) => p.src),
   heroPhoto.src,
@@ -21,6 +28,11 @@ describe("photos", () => {
 
   it("never uses kids-* photos", () => {
     expect(paths.filter((p) => p.includes("kids-"))).toEqual([]);
+  });
+
+  it("never mixes the shop's own cuts into the stock ideas", () => {
+    expect(ownCuts.every((p) => !p.creditUrl)).toBe(true);
+    expect(gallery.every((p) => p.creditUrl)).toBe(true);
   });
 
   it("names every style photo and credits the stock ones", () => {

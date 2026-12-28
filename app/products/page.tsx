@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProductCard from "@/components/sections/ProductCard";
+import ProductCard, {
+  SamplePhotoNote,
+} from "@/components/sections/ProductCard";
 import { products } from "@/data/products";
 import Motion from "@/components/site/Motion";
 
@@ -12,28 +14,28 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main id="main" className="mx-auto max-w-6xl px-4 py-20 sm:py-28">
+    <main id="main" className="wrap py-6 md:py-16">
       <Link href="/" className="btn btn-outline">
         Back to home
       </Link>
-      <div data-reveal className="mt-10 max-w-2xl">
-        <h1 className="text-5xl sm:text-6xl">All products</h1>
+      <div className="mt-8 md:mt-10">
+        <h1 className="text-5xl md:text-7xl lg:text-8xl">All products</h1>
         <p className="mt-4 max-w-xl text-lg sm:text-xl">
           Everything on Nico&apos;s shelf. Reserve on Messenger, pay when you
           pick it up.
         </p>
+        <SamplePhotoNote />
       </div>
-      <ul
-        data-reveal-stagger
-        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-      >
+      <ul className="mt-6 grid gap-x-8 sm:mt-12 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-4">
         {products.map((p) => (
-          <ProductCard key={p.id} p={p} />
+          <ProductCard key={p.id} p={p} details />
         ))}
       </ul>
-      <h2 className="mt-16 text-3xl sm:text-4xl">Compare hold and shine</h2>
+      <h2 className="mt-12 text-3xl md:mt-20 md:text-4xl">
+        Compare hold and shine
+      </h2>
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-96 border-collapse text-left">
+        <table className="w-full border-collapse text-left">
           <caption className="sr-only">Hold and shine for each product</caption>
           <thead>
             <tr className="border-b border-foreground">
