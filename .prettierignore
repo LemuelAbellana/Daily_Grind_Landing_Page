@@ -5,3 +5,4 @@ public/
 .scrollcraft/
 .claude/
 package-lock.json
+graphify-out

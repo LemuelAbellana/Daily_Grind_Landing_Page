@@ -26,8 +26,8 @@ export const shop = {
     "https://www.google.com/maps/search/?api=1&query=Molave+St+Tugbok+Davao+City",
   phone: "0917 000 0000", // TODO confirm with Nico (placeholder)
   phoneIntl: "+639170000000", // TODO confirm with Nico (same number, +63 form)
-  messenger: "https://m.me/dailygrind", // TODO confirm with Nico (placeholder)
-  facebook: "https://facebook.com/dailygrind", // TODO confirm with Nico (placeholder)
+  messenger: "https://m.me/dugcot.pogs", // the owner's own account
+  facebook: "https://www.facebook.com/dugcot.pogs",
   instagram: "https://instagram.com/dailygrind", // TODO confirm with Nico (placeholder)
   tiktok: "", // TODO confirm with Nico (no handle yet)
   payments: ["Cash", "GCash"], // TODO confirm with Nico (GCash)

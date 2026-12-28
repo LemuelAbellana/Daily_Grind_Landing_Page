@@ -38,8 +38,8 @@ export default function HaircutStory() {
           className="relative mx-auto aspect-4/5 h-[min(50svh,560px)] overflow-hidden rounded-md border border-border md:h-[min(72svh,640px)]"
         >
           <Image
-            src="/images/layers/fade-poster-1280.webp"
-            alt="Rear view of a sharp fade haircut"
+            src="/images/services/mullet-1-1280.webp"
+            alt="Side view of a textured mullet with a faded temple, cut at Daily Grind"
             fill
             sizes="(min-width: 768px) 512px, 80vw"
             className="object-cover"

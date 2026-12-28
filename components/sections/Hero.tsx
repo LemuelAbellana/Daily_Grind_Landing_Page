@@ -20,11 +20,11 @@ export default function Hero() {
         fetchPriority="high"
         sizes="100vw"
         quality={80}
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-[50%_28%]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/80 to-background/70 sm:bg-linear-to-r sm:from-background sm:via-background/85 sm:to-background/40"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/80 to-background/70 sm:bg-linear-to-r sm:from-background sm:via-background/85 sm:to-background/40 dark:via-background/65 dark:to-background/50 dark:sm:via-background/60 dark:sm:to-background/15"
       />
       <div
         data-hero-content
@@ -52,7 +52,7 @@ export default function Hero() {
           <span className="font-display text-6xl tabular-nums sm:text-7xl">
             ₱100
           </span>
-          <span className="max-w-48 text-sm text-muted-foreground">
+          <span className="max-w-48 text-sm text-foreground">
             Every cut, every service. One barber, {shop.barber.name}.
           </span>
         </p>

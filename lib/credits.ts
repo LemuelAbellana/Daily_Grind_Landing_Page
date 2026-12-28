@@ -3,9 +3,10 @@ import credits from "@/images/credits.json";
 export type Photo = {
   src: string;
   alt: string;
-  credit: string;
-  creditUrl: string;
-  license: string;
+  // Only stock photos carry a credit; the shop's own photos have none.
+  credit?: string;
+  creditUrl?: string;
+  license?: string;
 };
 
 /** Clean "handle: mk7-bober-41368449" or "Brian Silva (from filename handle)" into a display name. */

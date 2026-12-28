@@ -1,7 +1,8 @@
 import { stockPhoto, type Photo } from "@/lib/credits";
 
-// Style names match the service names in data/services.ts. Never kids-* photos.
+// Style names match the service names in data/services.ts (mullets are Nico's own cuts). Never kids-* photos.
 export const styleNames = {
+  mullet: "Mullet",
   fade: "Fade",
   regular: "Regular Haircut",
   combo: "Haircut + Beard",
@@ -10,6 +11,7 @@ export const styleNames = {
 } as const;
 
 export const styleDetails = {
+  mullet: "Short faded sides, longer at the back.",
   fade: "Short sides blending into longer hair on top.",
   regular: "Classic short cut with a clean neckline.",
   combo: "Haircut plus beard trim, in one sitting.",
@@ -35,14 +37,31 @@ const make = (file: string, alt?: string): StylePhoto => {
   };
 };
 
+// Real cuts from the shop, listed first.
+const mullets: StylePhoto[] = [
+  {
+    src: "/images/services/mullet-1-1280.webp",
+    alt: "Side view of a textured mullet with a faded temple",
+    style: "mullet",
+    name: styleNames.mullet,
+    detail: styleDetails.mullet,
+  },
+  {
+    src: "/images/services/mullet-2-1280.webp",
+    alt: "Side view of a French mullet with a textured fringe",
+    style: "mullet",
+    name: "French Mullet",
+    detail: "Textured fringe, faded temple, longer at the back.",
+  },
+];
+
 // Six picked for the home page.
 export const gallery: StylePhoto[] = [
-  make("regular-3", "Profile of a short textured crop"),
+  ...mullets,
   make("combo-2", "Side view of a skin fade with a trimmed beard"),
   make("fade-3", "Close-up of clippers finishing a fade"),
   make("beard-3", "Barber trimming a beard with scissors"),
   make("design-1", "A heart shape shaved into a short haircut"),
-  make("combo-1", "Profile of a slick side part with a faded beard"),
 ];
 
 // Every non-kids style photo, for /styles.
@@ -54,12 +73,27 @@ const files = {
   design: 1, // design-2 removed: shows an identifiable child
 } as const;
 
-export const allStyles: StylePhoto[] = (Object.keys(files) as Style[]).flatMap(
-  (s) =>
+export const allStyles: StylePhoto[] = [
+  ...mullets,
+  ...(Object.keys(files) as (keyof typeof files)[]).flatMap((s) =>
     Array.from({ length: files[s] }, (_, i) =>
       make(`${s}-${i + 1}`, `${styleNames[s]} example ${i + 1}`),
     ),
-);
+  ),
+];
 
-// Hero backdrop (empty barbershop interior, no faces).
-export const heroPhoto: Photo = stockPhoto("hero", "hero-2", "", 1280);
+// Real photos of the shop, people edited or cropped out.
+export const heroPhoto: Photo = {
+  src: "/images/shop/shop-hero-1536.webp",
+  alt: "",
+};
+export const shopPhotos: Photo[] = [
+  {
+    src: "/images/shop/shop-front-1600.webp",
+    alt: "Daily Grind sign with barber stripes above the glass doors",
+  },
+  {
+    src: "/images/shop/shop-signs-1600.webp",
+    alt: "Three black wall signs inside the shop: Grind, Execute, Hustle",
+  },
+];
