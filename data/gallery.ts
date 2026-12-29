@@ -22,6 +22,7 @@ export type StylePhoto = Photo & {
   style?: Style; // stock samples only; Niko's own cuts have none
   name: string;
   detail: string;
+  position?: string; // CSS object-position, for a photo whose subject is off centre
 };
 
 const make = (file: string, alt?: string): StylePhoto => {
@@ -51,16 +52,17 @@ export const ownCuts: StylePhoto[] = [
     detail: "Textured fringe, faded temple, longer at the back.",
   },
   {
-    src: "/images/services/taper-1-944.webp",
+    src: "/images/services/taper-1-1600.webp",
     alt: "Side view of a mid taper with a curly textured top",
     name: "Mid Taper",
     detail: "Textured curls on top, tapered at the temple.",
   },
   {
-    src: "/images/services/taper-2-768.webp",
+    src: "/images/services/taper-2-2000.webp",
     alt: "Side view of a blow out taper with a long straight fringe",
     name: "Blow Out Taper",
     detail: "Long straight fringe, tapered around the ear.",
+    position: "78% 65%",
   },
 ];
 

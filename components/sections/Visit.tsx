@@ -111,12 +111,14 @@ export default function Visit() {
           <HoursTable />
         </div>
       </div>
+      {/* Dark mode: inverted for a dark map, hues turned back so the pin stays red.
+          Chrome's phone preview draws it at a fraction of its size (a Chrome bug with any outside frame); real screens are fine. */}
       <iframe
         src={shop.mapEmbedUrl}
         title={`Google map showing ${shop.name} on ${shop.address.street}`}
         loading="lazy"
         referrerPolicy="no-referrer"
-        className="h-88 w-full border-t border-border bg-card md:h-112 dark:brightness-75"
+        className="h-88 w-full border-t border-border bg-card md:h-112 dark:[filter:invert(0.93)_hue-rotate(180deg)]"
       />
     </section>
   );

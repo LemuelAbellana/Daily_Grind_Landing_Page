@@ -28,9 +28,12 @@ export default function StyleTile({
         preload={first}
         fetchPriority={first ? "high" : undefined}
         sizes={
-          own ? "60vw" : `(max-width: 768px) ${wide ? "100vw" : "50vw"}, 25vw`
+          own
+            ? "(max-width: 767px) 80vw, 60vw"
+            : `(max-width: 768px) ${wide ? "100vw" : "50vw"}, 25vw`
         }
         quality={80}
+        style={{ objectPosition: p.position }}
         className="object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       {/* Label shows on hover or keyboard focus only; on touch screens a tap opens the modal instead. */}
@@ -54,6 +57,7 @@ export default function StyleTile({
             fill
             sizes="(max-width: 640px) 90vw, 448px"
             quality={80}
+            style={{ objectPosition: p.position }}
             className="object-cover"
           />
         </div>
