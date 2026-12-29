@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function StylesPage() {
-  const groups = (Object.keys(styleNames) as Style[])
-    .filter((s) => s !== "mullet") // Nico's own cuts lead the page instead
-    .map((s) => ({ s, photos: allStyles.filter((p) => p.style === s) }));
+  const groups = (Object.keys(styleNames) as Style[]).map((s) => ({
+    s,
+    photos: allStyles.filter((p) => p.style === s),
+  }));
   return (
     <main id="main" className="pt-6 pb-14 md:py-16">
       <div className="wrap">
@@ -27,13 +28,13 @@ export default function StylesPage() {
       </div>
       <section aria-labelledby="style-own" className="mt-8 md:mt-12">
         <h2 id="style-own" className="wrap mb-4 text-3xl md:mb-6 md:text-4xl">
-          Cut by Nico
+          Cut by Niko
         </h2>
         <OwnCuts first />
       </section>
       <div className="wrap">
         <p className="mt-14 max-w-xl text-lg md:mt-20 md:text-xl">
-          The rest are sample photos, not cuts from the shop. Show Nico the one
+          The rest are sample photos, not cuts from the shop. Show Niko the one
           you want.
         </p>
         {/* Ten photos fill two rows of five on laptops; each group is as wide as its photo count. */}

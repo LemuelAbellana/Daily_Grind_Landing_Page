@@ -1,8 +1,7 @@
 import { stockPhoto, type Photo } from "@/lib/credits";
 
-// Style names match the service names in data/services.ts (mullets are Nico's own cuts). Never kids-* photos.
+// Style names match the service names in data/services.ts. Never kids-* photos.
 export const styleNames = {
-  mullet: "Mullet",
   fade: "Fade",
   regular: "Regular Haircut",
   combo: "Haircut + Beard",
@@ -11,7 +10,6 @@ export const styleNames = {
 } as const;
 
 export const styleDetails = {
-  mullet: "Short faded sides, longer at the back.",
   fade: "Short sides blending into longer hair on top.",
   regular: "Classic short cut with a clean neckline.",
   combo: "Haircut plus beard trim, in one sitting.",
@@ -21,7 +19,7 @@ export const styleDetails = {
 
 export type Style = keyof typeof styleNames;
 export type StylePhoto = Photo & {
-  style: Style;
+  style?: Style; // stock samples only; Niko's own cuts have none
   name: string;
   detail: string;
 };
@@ -38,20 +36,31 @@ const make = (file: string, alt?: string): StylePhoto => {
 };
 
 // Real cuts from the shop. Everything else in this file is a stock sample and must be labelled as one.
+// Shown two per slide, so keep an even number.
 export const ownCuts: StylePhoto[] = [
   {
     src: "/images/services/mullet-1-1280.webp",
     alt: "Side view of a textured mullet with a faded temple",
-    style: "mullet",
-    name: styleNames.mullet,
-    detail: styleDetails.mullet,
+    name: "Mullet",
+    detail: "Short faded sides, longer at the back.",
   },
   {
     src: "/images/services/mullet-2-1280.webp",
     alt: "Side view of a French mullet with a textured fringe",
-    style: "mullet",
     name: "French Mullet",
     detail: "Textured fringe, faded temple, longer at the back.",
+  },
+  {
+    src: "/images/services/taper-1-944.webp",
+    alt: "Side view of a mid taper with a curly textured top",
+    name: "Mid Taper",
+    detail: "Textured curls on top, tapered at the temple.",
+  },
+  {
+    src: "/images/services/taper-2-768.webp",
+    alt: "Side view of a blow out taper with a long straight fringe",
+    name: "Blow Out Taper",
+    detail: "Long straight fringe, tapered around the ear.",
   },
 ];
 
@@ -73,12 +82,11 @@ const files = {
   design: [1],
 } as const;
 
-export const allStyles: StylePhoto[] = [
-  ...ownCuts,
-  ...(Object.keys(files) as (keyof typeof files)[]).flatMap((s) =>
-    files[s].map((n) => make(`${s}-${n}`, `${styleNames[s]} example ${n}`)),
-  ),
-];
+export const allStyles: StylePhoto[] = (
+  Object.keys(files) as (keyof typeof files)[]
+).flatMap((s) =>
+  files[s].map((n) => make(`${s}-${n}`, `${styleNames[s]} example ${n}`)),
+);
 
 // Real photos of the shop, people edited or cropped out.
 export const heroPhoto: Photo = {

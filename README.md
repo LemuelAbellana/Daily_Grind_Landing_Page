@@ -1,6 +1,6 @@
 # Daily Grind
 
-Showcase website for **Daily Grind**, a walk-in barbershop on Molave St, Tugbok, Davao City. One barber (Nico), ₱120 for every cut, and styling products for sale.
+Showcase website for **Daily Grind**, a walk-in barbershop on Molave St, Tugbok, Davao City. One barber (Niko), ₱120 for every cut, and styling products for sale.
 
 The site is a one-page scroll (plus `/products` and `/styles`) that answers what a walk-in customer wants to know: what it costs, when it's open, where it is, and what the cuts look like. There is no booking, login, cart or backend. Customers walk in, or message the shop on Messenger.
 
@@ -11,12 +11,12 @@ The site is a one-page scroll (plus `/products` and `/styles`) that answers what
 | Loading screen | The Daily Grind logo writes itself, then fades away (about 1.2 s) |
 | Hero | Logo, headline, ₱120 price, open or closed right now, "Get directions" and "Message on Messenger" |
 | Gwapo ka pag-uli | How a good cut feels, then today's hours, cut time, quiet times, payment, first come first served |
-| Cut by Nico | His real cuts, large, then a few sample photos labelled as samples. "View all styles" goes to `/styles` |
+| Cut by Niko | His real cuts, large, two per slide with buttons at the sides, then a few sample photos labelled as samples. "View all styles" goes to `/styles` |
 | Ingon sa among suki | Real customer feedback, in their own words, with previous and next buttons at the sides. Until there are three real ones, invitations to send feedback fill the empty slides |
 | Every service ₱120 | The services with typical times. Tap one for a pop-up with details and a sample photo |
-| Nico Balante | His cut-out photo on a slanted panel beside his name (black shirt in dark mode, white shirt in light mode) |
+| Niko Balante | His cut-out photo on a slanted panel beside his name (black shirt in dark mode, white shirt in light mode) |
 | The shelf | Wax, paste, pomade, clay with sample photos, hold and shine. Reserve on Messenger. `/products` adds how to use each |
-| Visit | Photos of the shop, address, map link, opening hours |
+| Visit | Photos of the shop, address, opening hours, Google map |
 
 It works in dark and light mode, on phones and laptops. People whose device asks for reduced motion get the site with no animation and no loading screen.
 
@@ -49,15 +49,15 @@ All shop details live in four files. The pages read from them, so you rarely nee
 | `data/reviews.ts` | Customer feedback: exact words, English translation, name. Real customers only |
 | `data/products.ts` | Products, hold and shine, availability, photos |
 
-Lines marked `// TODO confirm with Nico` are **placeholders**: the hours, cut time, quiet times, GCash and the Bisaya lines. The phone number, Instagram and TikTok are empty on purpose: an empty value hides its link, and it appears once you fill it in. Check each one with Nico before the site goes live. Never put in prices, reviews or numbers that Nico has not confirmed.
+Lines marked `// TODO confirm with Niko` are **placeholders**: the hours, cut time, quiet times, GCash and the Bisaya lines. The phone number, Instagram and TikTok are empty on purpose: an empty value hides its link, and it appears once you fill it in. Check each one with Niko before the site goes live. Never put in prices, reviews or numbers that Niko has not confirmed.
 
 ### Photos
 
 - The picture shown when someone shares the link is `app/opengraph-image.jpg` (1200 x 630).
 - Originals go in `images/` (not served). Web-ready copies go in `public/images/` as `.webp`.
 - Style example photos, the hero background and the two shop photos in Visit are listed in `data/gallery.ts`.
-- Nico's photos are `public/images/nico/nico-black-1280.webp` and `nico-white-1280.webp`. To replace them, keep the same names and size (1280 px wide).
-- The hero, the Visit photos and the two mullets are real Daily Grind photos (`public/images/shop/`, `public/images/services/mullet-*`). To add a real cut, put it in `ownCuts` in `data/gallery.ts` (the split layout holds two). The remaining stock photos are placeholders until Nico has his own, and must stay labelled as samples. Do not use photos where a child can be identified.
+- Niko's photos are `public/images/niko/niko-black-1280.webp` and `niko-white-1280.webp`. To replace them, keep the same names and size (1280 px wide).
+- The hero, the Visit photos and Niko's four cuts are real Daily Grind photos (`public/images/shop/`, `mullet-*` and `taper-*` in `public/images/services/`). To add a real cut, put it in `ownCuts` in `data/gallery.ts` (two per slide, so keep an even number). The remaining stock photos are placeholders until Niko has his own, and must stay labelled as samples. Do not use photos where a child can be identified.
 
 ## Brand rules
 
@@ -76,7 +76,7 @@ Lines marked `// TODO confirm with Nico` are **placeholders**: the hours, cut ti
 ```
 app/            pages: home, /products, /styles, plus global styles
 components/
-  sections/     one file per page section (Hero, WalkIn, Nico, Services, ...)
+  sections/     one file per page section (Hero, WalkIn, Niko, Services, ...)
   site/         shared parts: Header, Footer, Modal, Loader, Logo, Motion, theme toggle
 config/shop.ts  shop details
 data/           services, products, gallery

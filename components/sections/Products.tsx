@@ -21,9 +21,9 @@ export default function Products() {
               The shelf
             </h2>
             <p className="mt-4 max-w-xl text-lg md:mt-5 md:text-xl">
-              Styling products Nico uses and sells. Reserve on Messenger, pay
+              Styling products Niko uses and sells. Reserve on Messenger, pay
               when you pick it up.
-              {products.some((p) => !p.pricePhp) && " Message Nico for prices."}
+              {products.some((p) => !p.pricePhp) && " Message Niko for prices."}
             </p>
             <SamplePhotoNote />
           </div>

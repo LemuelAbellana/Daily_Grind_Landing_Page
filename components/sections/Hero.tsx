@@ -69,7 +69,8 @@ export default function Hero() {
           className="mt-5 flex flex-wrap gap-x-6 gap-y-1 md:mt-8 md:text-lg"
         >
           <OpenStatus />
-          <span>
+          {/* Own line on phones: the status fills in after load, and a long one would push this down. */}
+          <span className="max-sm:w-full">
             {shop.address.street}, {shop.address.locality}
           </span>
         </p>

@@ -9,7 +9,7 @@ import Motion from "@/components/site/Motion";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Every styling product on Nico's shelf at Daily Grind, with hold and shine compared. Reserve on Messenger.",
+    "Every styling product on Niko's shelf at Daily Grind, with hold and shine compared. Reserve on Messenger.",
 };
 
 export default function ProductsPage() {
@@ -21,7 +21,7 @@ export default function ProductsPage() {
       <div className="mt-8 md:mt-10">
         <h1 className="text-5xl md:text-7xl lg:text-8xl">All products</h1>
         <p className="mt-4 max-w-xl text-lg sm:text-xl">
-          Everything on Nico&apos;s shelf. Reserve on Messenger, pay when you
+          Everything on Niko&apos;s shelf. Reserve on Messenger, pay when you
           pick it up.
         </p>
         <SamplePhotoNote />

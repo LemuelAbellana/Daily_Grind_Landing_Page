@@ -3,7 +3,7 @@ import { messengerLink } from "@/config/shop";
 import { products, type Product } from "@/data/products";
 import Meters from "./Meters";
 
-// Zooms the four stock photos so every jar is about the same size and centred. Nico's own photos are shown as they are.
+// Zooms the four stock photos so every jar is about the same size and centred. Niko's own photos are shown as they are.
 const STOCK_CROP: Record<Product["type"], string> = {
   wax: "object-[50%_62%] scale-105",
   paste: "object-[50%_50%] scale-170 origin-[55%_50%]",
@@ -54,7 +54,7 @@ export default function ProductCard({
         <div className="max-sm:col-span-full max-sm:mt-1 sm:mt-5">
           <p>{p.howToUse}</p>
           <p className="mt-1 font-semibold tabular-nums sm:mt-5">
-            {p.inStock ? "Available in shop" : "Ask Nico if it's in"}.{" "}
+            {p.inStock ? "Available in shop" : "Ask Niko if it's in"}.{" "}
             {p.pricePhp ? `₱${p.pricePhp}` : "Ask for the price"}.
           </p>
         </div>
@@ -67,7 +67,7 @@ export default function ProductCard({
       )}
       <a
         href={messengerLink(
-          `Hi Nico, pa-reserve ko ug ${p.name.toLowerCase()}`,
+          `Hi Niko, pa-reserve ko ug ${p.name.toLowerCase()}`,
         )}
         target="_blank"
         rel="noopener noreferrer"
