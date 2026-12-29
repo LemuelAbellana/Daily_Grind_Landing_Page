@@ -120,8 +120,9 @@ export default function Carousel({
 // The track's own outline would sit behind the photos, so each slide draws it on top.
 const ringOverPhotos =
   "relative pb-3 after:pointer-events-none after:absolute after:inset-0 group-focus-visible/track:after:inset-ring-8 group-focus-visible/track:after:inset-ring-background group-focus-visible/track:after:outline-4 group-focus-visible/track:after:-outline-offset-4 group-focus-visible/track:after:outline-foreground";
+// The buttons draw theirs on .btn::before, the slanted shape, so the ring leans with it.
 const onPhoto =
-  "pointer-events-auto focus-visible:ring-6 focus-visible:ring-background focus-visible:outline-3 focus-visible:outline-offset-0";
+  "pointer-events-auto focus-visible:outline-none focus-visible:before:ring-3 focus-visible:before:ring-background focus-visible:before:outline-3 focus-visible:before:outline-offset-3 focus-visible:before:outline-foreground";
 
 function SideButton({
   label,

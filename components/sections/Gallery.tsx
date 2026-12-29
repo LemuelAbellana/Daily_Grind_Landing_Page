@@ -8,7 +8,9 @@ import StyleTile from "./StyleTile";
 const pairs = ownCuts.flatMap((_, i) =>
   i % 2 ? [] : [ownCuts.slice(i, i + 2)],
 );
-const photoBox = "aspect-square max-h-[44rem] w-full md:aspect-2/1";
+// Wide screens: as tall as fits under the sticky header, but never flatter than 40vw, or the crop cuts off faces.
+const photoBox =
+  "aspect-square max-h-[44rem] w-full md:aspect-2/1 md:max-h-[max(40vw,calc(100svh-5rem))]";
 
 /** Niko's real cuts, edge to edge, two per slide, split by the logo's slash. */
 export function OwnCuts({ first = false }: { first?: boolean }) {
