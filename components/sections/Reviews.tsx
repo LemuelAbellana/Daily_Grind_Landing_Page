@@ -1,6 +1,6 @@
 import { messengerLink, shop } from "@/config/shop";
 import { reviews, type Review } from "@/data/reviews";
-import ReviewCarousel from "./ReviewCarousel";
+import Carousel from "@/components/site/Carousel";
 
 // Not reviews: the shop asking for feedback. They fill the carousel up to three slides and drop off as real reviews come in.
 const invites = [
@@ -8,13 +8,13 @@ const invites = [
     title: "Your cut.\nYour words.",
     text: "This space is open for real customer feedback. Yours could be next.",
     button: "Send your feedback",
-    message: "Hi Nico, here's my feedback on my cut: ",
+    message: "Hi Niko, here's my feedback on my cut: ",
   },
   {
     title: `Been in\n${shop.barber.name}'s chair?`,
     text: "Tell us how it went. A line or two on Messenger is plenty.",
     button: "Tell us how it went",
-    message: "Hi Nico, I got a cut at Daily Grind. Here's how it went: ",
+    message: "Hi Niko, I got a cut at Daily Grind. Here's how it went: ",
   },
 ].slice(0, Math.max(0, 3 - reviews.length));
 
@@ -98,14 +98,14 @@ export default function Reviews() {
           {shop.bisaya.regulars}
         </h2>
         <div className="mt-8 md:mt-16">
-          <ReviewCarousel>
+          <Carousel label="Customer feedback">
             {reviews.map((r) => (
               <Quote key={r.name} r={r} />
             ))}
             {invites.map((invite) => (
               <Invite key={invite.title} invite={invite} />
             ))}
-          </ReviewCarousel>
+          </Carousel>
         </div>
         {/* The invites carry this link; once real reviews replace them it comes back here. */}
         {invites.length === 0 && (

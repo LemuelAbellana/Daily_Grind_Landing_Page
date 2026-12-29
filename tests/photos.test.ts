@@ -32,14 +32,17 @@ describe("photos", () => {
 
   it("never mixes the shop's own cuts into the stock ideas", () => {
     expect(ownCuts.every((p) => !p.creditUrl)).toBe(true);
-    expect(gallery.every((p) => p.creditUrl)).toBe(true);
+    expect([...gallery, ...allStyles].every((p) => p.creditUrl)).toBe(true);
   });
 
-  it("names every style photo and credits the stock ones", () => {
-    for (const p of [...gallery, ...allStyles]) {
+  it("has an even number of own cuts, two per slide", () => {
+    expect(ownCuts.length % 2).toBe(0);
+  });
+
+  it("names every style photo", () => {
+    for (const p of [...ownCuts, ...gallery, ...allStyles]) {
       expect(p.name).toBeTruthy();
       expect(p.detail).toBeTruthy();
-      if (p.style !== "mullet") expect(p.creditUrl).toMatch(/^https:/);
     }
   });
 });

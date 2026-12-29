@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { act } from "react";
 import { afterEach, expect, it, vi } from "vitest";
-import ReviewCarousel from "./ReviewCarousel";
+import Carousel from "./Carousel";
 
 afterEach(() => {
   cleanup();
@@ -11,11 +11,11 @@ afterEach(() => {
 it("steps, adds up quick presses, loops both ways and announces the slide", () => {
   vi.useFakeTimers();
   render(
-    <ReviewCarousel>
+    <Carousel label="Customer feedback">
       <p>A</p>
       <p>B</p>
       <p>C</p>
-    </ReviewCarousel>,
+    </Carousel>,
   );
   const track = screen.getByRole("group", { name: "Slides" });
   Object.defineProperty(track, "clientWidth", { value: 300 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Modal from "@/components/site/Modal";
 import type { StylePhoto } from "@/data/gallery";
 
-/** A style photo that opens larger in a pop-up. `own` = Nico's own cut, placed and captioned by OwnCuts. */
+/** A style photo that opens larger in a pop-up. `own` = Niko's own cut, placed and captioned by OwnCuts. */
 export default function StyleTile({
   p,
   own = false,
@@ -61,7 +61,7 @@ export default function StyleTile({
           {p.detail}
         </p>
         <p className="mt-2 font-medium text-muted-foreground">
-          {own ? "Cut by Nico at Daily Grind" : "Sample photo"}
+          {own ? "Cut by Niko at Daily Grind" : "Sample photo"}
         </p>
       </Modal>
     </li>

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description: `Walk-ins only, no appointments. ₱${shop.pricePhp} fades, regular cuts, kids cuts, beard trims and hair designs by ${shop.barber.name} ${shop.barber.surname} on Molave St, Tugbok, Davao City. Hair wax, paste, pomade and clay for sale.`,
 };
 
-// TODO confirm with Nico: add url, image (absolute URL) and geo (5+ decimals) once the domain and exact location exist
+// TODO confirm with Niko: add url and image (absolute URL) once the domain exists
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BarberShop",
@@ -36,6 +36,7 @@ const jsonLd = {
     addressRegion: shop.address.region,
     addressCountry: shop.address.country,
   },
+  geo: { "@type": "GeoCoordinates", ...shop.geo },
   telephone: shop.phoneIntl || undefined,
   priceRange: `₱${shop.pricePhp}`,
   hasMap: shop.mapUrl,

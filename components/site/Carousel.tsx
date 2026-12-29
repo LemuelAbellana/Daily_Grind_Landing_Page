@@ -2,7 +2,15 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Swipe track with a button at each side. The browser does the scrolling; the buttons only ask it to move. */
-export default function ReviewCarousel({ children }: { children: ReactNode }) {
+export default function Carousel({
+  label,
+  photoBox,
+  children,
+}: {
+  label: string;
+  photoBox?: string; // size classes of the photos on top of each slide: runs edge to edge, buttons centred on them
+  children: ReactNode;
+}) {
   const slides = Children.toArray(children);
   const track = useRef<HTMLDivElement>(null);
   // The slide being scrolled to, so quick presses add up instead of restarting from the slide on screen.
@@ -12,6 +20,20 @@ export default function ReviewCarousel({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState("");
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Photos on later slides wait until the carousel is on screen, then load at once, so none pops in mid-swipe.
+  useEffect(() => {
+    if (!photoBox) return;
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      track
+        .current!.querySelectorAll<HTMLImageElement>("img:not(dialog img)")
+        .forEach((img) => (img.loading = "eager"));
+    });
+    seen.observe(track.current!);
+    return () => seen.disconnect();
+  }, [photoBox]);
 
   const current = () => {
     const { scrollLeft, clientWidth } = track.current!;
@@ -40,16 +62,32 @@ export default function ReviewCarousel({ children }: { children: ReactNode }) {
     <div
       role="group"
       aria-roledescription="carousel"
-      aria-label="Customer feedback"
+      aria-label={label}
       // On phones the buttons sit in the page margin, so the quote keeps its width.
-      className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 max-sm:-mx-3 md:gap-x-10"
+      className={
+        photoBox
+          ? "relative isolate"
+          : "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 max-sm:-mx-3 md:gap-x-10"
+      }
     >
-      <SideButton label="Previous slide" onClick={() => go(-1)} />
-      <SideButton
-        label="Next slide"
-        onClick={() => go(1)}
-        className="order-last [&_svg]:-scale-x-100"
-      />
+      <div
+        className={
+          photoBox
+            ? `pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between md:px-4 ${photoBox}`
+            : "contents"
+        }
+      >
+        <SideButton
+          label="Previous slide"
+          onClick={() => go(-1)}
+          className={photoBox && onPhoto}
+        />
+        <SideButton
+          label="Next slide"
+          onClick={() => go(1)}
+          className={`order-last [&_svg]:-scale-x-100 ${photoBox ? onPhoto : ""}`}
+        />
+      </div>
       <div
         ref={track}
         onScroll={onScroll}
@@ -57,7 +95,7 @@ export default function ReviewCarousel({ children }: { children: ReactNode }) {
         aria-label="Slides"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll area must be reachable by keyboard
         tabIndex={0}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth"
+        className={`flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overflow-y-hidden overscroll-x-contain motion-safe:scroll-smooth ${photoBox ? "group/track focus-visible:outline-none" : ""}`}
       >
         {slides.map((slide, i) => (
           <div
@@ -65,7 +103,7 @@ export default function ReviewCarousel({ children }: { children: ReactNode }) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}`}
-            className="flex shrink-0 basis-full snap-center snap-always items-center px-1 py-2 lg:justify-center"
+            className={`shrink-0 basis-full snap-center snap-always ${photoBox ? ringOverPhotos : "flex items-center px-1 py-2 lg:justify-center"}`}
           >
             {slide}
           </div>
@@ -77,6 +115,13 @@ export default function ReviewCarousel({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+// Two-tone focus rings: one of the two always shows, whatever the photo.
+// The track's own outline would sit behind the photos, so each slide draws it on top.
+const ringOverPhotos =
+  "relative pb-3 after:pointer-events-none after:absolute after:inset-0 group-focus-visible/track:after:inset-ring-8 group-focus-visible/track:after:inset-ring-background group-focus-visible/track:after:outline-4 group-focus-visible/track:after:-outline-offset-4 group-focus-visible/track:after:outline-foreground";
+const onPhoto =
+  "pointer-events-auto focus-visible:ring-6 focus-visible:ring-background focus-visible:outline-3 focus-visible:outline-offset-0";
 
 function SideButton({
   label,

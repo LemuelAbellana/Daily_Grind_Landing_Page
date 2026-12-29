@@ -85,7 +85,7 @@ export default function ServiceRow({ service }: { service: Service }) {
             Get directions
           </a>
           <a
-            href={messengerLink(`Hi Nico, I'm coming by for a ${service.name}`)}
+            href={messengerLink(`Hi Niko, I'm coming by for a ${service.name}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline"

@@ -9,8 +9,8 @@ export const reviews: Review[] = [
   {
     name: "Lems",
     quote:
-      "Isa sa pinaka maayo mugupit sa among lugar ug si kuya Nico ang mahulog nako na personal barbero",
+      "Isa sa pinaka maayo mugupit sa among lugar ug si kuya Niko ang mahulog nako na personal barbero",
     english:
-      "One of the best at cutting hair in our area, and Kuya Nico has become my personal barber.",
+      "One of the best at cutting hair in our area, and Kuya Niko has become my personal barber.",
   },
 ];

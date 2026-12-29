@@ -1,6 +1,6 @@
 import Gallery from "@/components/sections/Gallery";
 import Hero from "@/components/sections/Hero";
-import Nico from "@/components/sections/Nico";
+import Niko from "@/components/sections/Niko";
 import Products from "@/components/sections/Products";
 import Reviews from "@/components/sections/Reviews";
 import Services from "@/components/sections/Services";
@@ -16,7 +16,7 @@ export default function Home() {
       <Gallery />
       <Reviews />
       <Services />
-      <Nico />
+      <Niko />
       <Products />
       <Visit />
       <Motion />

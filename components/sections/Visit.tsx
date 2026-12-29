@@ -68,6 +68,7 @@ export default function Visit() {
             <span className="whitespace-nowrap">{shop.address.street}</span>
           </h2>
           <address className="mt-6 text-xl text-balance not-italic md:text-2xl">
+            <strong className="block font-semibold">{shop.name}</strong>
             {fullAddress}, {shop.address.region}
           </address>
           <p className="mt-3 text-lg text-muted-foreground">
@@ -110,6 +111,13 @@ export default function Visit() {
           <HoursTable />
         </div>
       </div>
+      <iframe
+        src={shop.mapEmbedUrl}
+        title={`Google map showing ${shop.name} on ${shop.address.street}`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className="h-88 w-full border-t border-border bg-card md:h-112 dark:brightness-75"
+      />
     </section>
   );
 }

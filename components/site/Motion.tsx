@@ -98,9 +98,9 @@ export default function Motion() {
             ),
           );
 
-          // Nico's name starts over the slanted panel, inverted, and slides out to rest along its edge while he drifts up.
+          // Niko's name starts over the slanted panel, inverted, and slides out to rest along its edge while he drifts up.
           // He starts low, never high, so the crop under him never opens a gap. Rest is 0 for both.
-          all("[data-nico-name]").forEach((name) => {
+          all("[data-niko-name]").forEach((name) => {
             const section = name.closest("section")!;
             const reach = window.innerWidth < 768 ? 0.65 : 1;
             gsap
@@ -115,7 +115,7 @@ export default function Motion() {
               })
               .from(name, { xPercent: 16 * reach }, 0)
               .from(
-                section.querySelectorAll("[data-nico-photo]"),
+                section.querySelectorAll("[data-niko-photo]"),
                 { yPercent: 8 * reach },
                 0,
               );

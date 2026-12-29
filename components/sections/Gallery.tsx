@@ -1,39 +1,47 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { shop } from "@/config/shop";
 import { gallery, ownCuts } from "@/data/gallery";
+import Carousel from "@/components/site/Carousel";
 import StyleTile from "./StyleTile";
 
-/** Nico's real cuts, edge to edge, split by the logo's slash. */
+const pairs = ownCuts.flatMap((_, i) =>
+  i % 2 ? [] : [ownCuts.slice(i, i + 2)],
+);
+const photoBox = "aspect-square max-h-[44rem] w-full md:aspect-2/1";
+
+/** Niko's real cuts, edge to edge, two per slide, split by the logo's slash. */
 export function OwnCuts({ first = false }: { first?: boolean }) {
   return (
-    <>
-      <ul
-        data-cut
-        className="cut-pair aspect-square max-h-[44rem] w-full md:aspect-2/1"
-      >
-        {ownCuts.map((p) => (
-          <StyleTile key={p.src} p={p} own first={first} />
-        ))}
-      </ul>
-      <ul className="wrap mt-5 grid grid-cols-2 gap-6">
-        {ownCuts.map((p) => (
-          <li key={p.src}>
-            <h3
-              data-wipe
-              className="text-2xl leading-none md:text-5xl lg:text-6xl"
-            >
-              {p.name}
-            </h3>
-            <p
-              data-reveal
-              className="mt-3 font-display text-base leading-snug normal-case md:mt-4 md:text-2xl md:leading-snug"
-            >
-              {p.detail}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </>
+    <Carousel label={`Cuts by ${shop.barber.name}`} photoBox={photoBox}>
+      {pairs.map((pair, slide) => (
+        <Fragment key={slide}>
+          <ul data-cut className={`cut-pair ${photoBox}`}>
+            {pair.map((p) => (
+              <StyleTile key={p.src} p={p} own first={first && slide === 0} />
+            ))}
+          </ul>
+          <ul className="wrap mt-5 grid grid-cols-2 gap-6">
+            {pair.map((p) => (
+              <li key={p.src}>
+                <h3
+                  data-wipe
+                  className="text-2xl leading-none md:text-5xl lg:text-6xl"
+                >
+                  {p.name}
+                </h3>
+                <p
+                  data-wipe
+                  className="mt-3 font-display text-base leading-snug normal-case md:mt-4 md:text-2xl md:leading-snug"
+                >
+                  {p.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
+    </Carousel>
   );
 }
 

@@ -7,10 +7,10 @@ export type Service = {
   pricePhp: number;
   minutes: number; // typical time, shown as "about N min" (walk-in, no slots)
   note?: string;
-  photo?: Photo; // stock "style example" until Nico's own photos arrive
+  photo?: Photo; // stock "style example" until Niko's own photos arrive
 };
 
-// TODO confirm with Nico: typical times
+// TODO confirm with Niko: typical times
 export const services: Service[] = [
   {
     id: "regular",
@@ -38,7 +38,7 @@ export const services: Service[] = [
     pricePhp: shop.pricePhp,
     minutes: 25,
     note: "12 and under. Same care, sized for kids.",
-    // No photo on purpose: no identifiable stock children. TODO: Nico's own photo with parental consent
+    // No photo on purpose: no identifiable stock children. TODO: Niko's own photo with parental consent
   },
   {
     id: "beard",
@@ -57,7 +57,7 @@ export const services: Service[] = [
     name: "Hair Design",
     pricePhp: shop.pricePhp,
     minutes: 20,
-    note: "Shaved lines and simple designs, by Nico.",
+    note: "Shaved lines and simple designs, by Niko.",
     photo: stockPhoto(
       "services",
       "design-1",
